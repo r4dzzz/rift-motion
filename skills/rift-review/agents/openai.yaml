@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rift Review"
+  short_description: "Cek frame, durasi dan audio sebelum video dikirim"
+  default_prompt: "Gunakan $rift-review untuk memeriksa video jadi dan merangkum masalah pada frame tertentu."

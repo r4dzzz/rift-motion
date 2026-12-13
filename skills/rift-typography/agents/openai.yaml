@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rift Typography"
+  short_description: "Animasikan judul, teks ketik dan subtitle per kata"
+  default_prompt: "Gunakan $rift-typography untuk membuat judul kinetik yang mengikuti tempo video."

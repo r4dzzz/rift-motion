@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rift Transitions"
+  short_description: "Perbaiki pergerakan kamera dan sambungan adegan"
+  default_prompt: "Gunakan $rift-transitions untuk memperhalus transisi klip saya tanpa menggeser titik potong."

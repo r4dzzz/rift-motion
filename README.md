@@ -1,6 +1,6 @@
 # Rift Motion
 
-A skill for recreating motion graphics from reference videos. Give your coding agent a clip or a link, describe the changes, and get an editable animation with a frame-by-frame comparison.
+Create editable motion graphics with a coding agent. Start with a video, a link or a brief. If the motion is still open, the agent asks whether to follow a reference or create an original concept.
 
 [Website](https://skills.radea.ai.id) · [Motion library](https://skills.radea.ai.id/library) · [Documentation](https://skills.radea.ai.id/docs)
 
@@ -10,7 +10,30 @@ A skill for recreating motion graphics from reference videos. Give your coding a
 npx skills add r4dzzz/rift-motion
 ```
 
-To install globally for Codex, run `npx skills add r4dzzz/rift-motion --skill rift-motion -a codex -g`. Start a new session, attach a reference and your brand assets, then invoke `$rift-motion`.
+In an interactive terminal, use the arrow keys to navigate, **Space** to select and **Enter** to continue. Choose **rift-motion** for the entire video workflow, or use **Select All** to get the specialist commands too. Confirm your installation scope and any agent or installation method prompts. Start a new agent session.
+
+| Skill | When to use it |
+| --- | --- |
+| [rift-motion](skills/rift-motion/SKILL.md) | Create the full video, from the reference question to delivery |
+| [rift-storyboard](skills/rift-storyboard/SKILL.md) | Time a shot list and identify the required assets |
+| [rift-transitions](skills/rift-transitions/SKILL.md) | Repair cuts and camera motion |
+| [rift-typography](skills/rift-typography/SKILL.md) | Animate titles and captions |
+| [rift-sfx](skills/rift-sfx/SKILL.md) | Add effects while copying the existing picture stream |
+| [rift-review](skills/rift-review/SKILL.md) | Check a finished export |
+
+To install only the main skill globally for Codex, run `npx skills add r4dzzz/rift-motion --skill rift-motion -a codex -g`. For an extracted copy, open the repository folder and run `npx skills add .`.
+
+## Start with a brief
+
+> $rift-motion Buat video peluncuran produk saya, 20 detik dengan SFX saja.
+
+With no reference or prior direction, the agent asks a short question in the user's language.
+
+> Ada referensi gerak yang ingin diikuti? Kirim link video, unggah file atau tulis path lokal, atau pilih konsep orisinal.
+
+A promised upload stays pending until the clip arrives. A clear reference or an explicit request for original motion skips this step. Later revisions retain the selected direction. [Try the question](https://skills.radea.ai.id/docs#questions) or read the [decision guide](skills/rift-motion/references/questions.md).
+
+For a matched animation, attach your clip and brand assets.
 
 > $rift-motion Rebuild the attached clip with my logo. Follow its camera moves, cut timing and easing. Keep the layers editable. Export a silent MP4 and a side-by-side comparison.
 
@@ -40,4 +63,6 @@ npm ci
 npm run dev
 ```
 
-Use `npm run build` to output the static site in `site/dist`. The website is independent of the skill installation.
+Use `npm run build` to output the static site in `site/dist`. With Playwright Chromium and WebKit installed, run `npm test` and `PW_BROWSER=webkit npm test`. The website is independent of the skill installation.
+
+The landing page and motion library use a transparent sheet of 16 original characters generated from text with ImageGen. The four-second comparison in Docs was made with the included tracker and renderer using these same characters. Font and physics engine licenses are in [site/public/licenses](site/public/licenses).

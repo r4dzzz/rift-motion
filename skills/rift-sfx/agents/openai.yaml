@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rift SFX"
+  short_description: "Pasang efek suara tepat pada frame aksi"
+  default_prompt: "Gunakan $rift-sfx untuk menambahkan efek suara dari aset saya dan menjaga video tetap utuh."

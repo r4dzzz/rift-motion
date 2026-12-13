@@ -1,0 +1,16 @@
+{
+  "name": "rift-motion-skills",
+  "description": "Reference-based motion design, storyboarding, kinetic typography, transitions, sound and video review.",
+  "version": "1.1.0",
+  "author": { "name": "Radea" },
+  "homepage": "https://skills.radea.ai.id",
+  "repository": "https://github.com/r4dzzz/rift-motion",
+  "skills": [
+    "./skills/rift-motion",
+    "./skills/rift-storyboard",
+    "./skills/rift-typography",
+    "./skills/rift-transitions",
+    "./skills/rift-sfx",
+    "./skills/rift-review"
+  ]
+}

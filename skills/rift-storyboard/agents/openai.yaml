@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rift Storyboard"
+  short_description: "Susun adegan, kamera dan tempo sebelum produksi"
+  default_prompt: "Gunakan $rift-storyboard untuk menyusun storyboard video produk saya beserta timing per adegan."
