@@ -9,3 +9,6 @@ coverage/
 .dev.vars*
 playwright-report/
 test-results/
+
+# Motion previews live on the site. Keep the installable skill clone small.
+/site/public/films/

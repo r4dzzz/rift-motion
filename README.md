@@ -2,7 +2,7 @@
 
 Create editable motion graphics with a coding agent. Start with a video, a link or a brief. If the motion is still open, the agent asks whether to follow a reference or create an original concept.
 
-[Website](https://skills.radea.ai.id) · [Motion library](https://skills.radea.ai.id/library) · [Documentation](https://skills.radea.ai.id/docs)
+[Website](https://skills.radea.ai.id) · [Video examples](https://skills.radea.ai.id/examples) · [Motion library](https://skills.radea.ai.id/library) · [Documentation](https://skills.radea.ai.id/docs)
 
 ## Install
 
@@ -55,6 +55,12 @@ Results depend on the reference and source assets. Perspective, occlusion and co
 - [Motion transfer and verification](skills/rift-motion/references/matching.md)
 - [Production and sound](skills/rift-motion/references/production.md)
 
+## Watch the examples
+
+[Compare 13 projects](https://skills.radea.ai.id/examples) by Radea × GPT 6.3 Astra Persistent. Each pair shows the reference on the left and the result on the right. Use the shared timeline to scrub both videos, or enlarge either side. The sound control plays only the result. Use the link button to share one project.
+
+Full references play at a speed that matches the result’s duration. Four animated stories use a looping 24-second excerpt from Bang Lucky as a style reference. Sela compares its 30 fps draft with the 60 fps render. Creator links appear next to the reference when the original post is available.
+
 ## Run the website
 
 ```sh
@@ -62,6 +68,8 @@ cd site
 npm ci
 npm run dev
 ```
+
+The first website build or dev session restores about 93 MiB of video from the published site and verifies each file against [films.json](site/films.json). Run `npm run media` to restore missing files separately. The skill installer skips those videos.
 
 Use `npm run build` to output the static site in `site/dist`. With Playwright Chromium and WebKit installed, run `npm test` and `PW_BROWSER=webkit npm test`. The website is independent of the skill installation.
 
