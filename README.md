@@ -31,7 +31,7 @@ With no reference or prior direction, the agent asks a short question in the use
 
 > Ada referensi gerak yang ingin diikuti? Kirim link video, unggah file atau tulis path lokal, atau pilih konsep orisinal.
 
-A promised upload stays pending until the clip arrives. A clear reference or an explicit request for original motion skips this step. Later revisions retain the selected direction. [Try the question](https://skills.radea.ai.id/docs#questions) or read the [decision guide](skills/rift-motion/references/questions.md).
+A promised upload stays pending until the clip arrives. A clear reference or an explicit request for original motion skips this step. Later revisions retain the selected direction. Try the question in [Bahasa Indonesia](https://skills.radea.ai.id/docs?lang=id#questions) or [English](https://skills.radea.ai.id/docs#questions). Read the [decision guide](skills/rift-motion/references/questions.md).
 
 For a matched animation, attach your clip and brand assets.
 
@@ -65,4 +65,4 @@ npm run dev
 
 Use `npm run build` to output the static site in `site/dist`. With Playwright Chromium and WebKit installed, run `npm test` and `PW_BROWSER=webkit npm test`. The website is independent of the skill installation.
 
-The landing page and motion library use a transparent sheet of 16 original characters generated from text with ImageGen. The four-second comparison in Docs was made with the included tracker and renderer using these same characters. Font and physics engine licenses are in [site/public/licenses](site/public/licenses).
+The landing page and motion library use a transparent sheet of 16 original characters generated from text with ImageGen. The four-second comparison in Docs was made with the included tracker and renderer using these same characters. Font and physics engine licenses are in [site/public/licenses](https://github.com/r4dzzz/rift-motion/tree/main/site/public/licenses).
