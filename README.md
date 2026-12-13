@@ -57,9 +57,9 @@ Results depend on the reference and source assets. Perspective, occlusion and co
 
 ## Watch the examples
 
-[Compare 9 motion projects](https://skills.radea.ai.id/examples) by Radea × GPT 6.3 Astra Persistent. Each pair shows the reference on the left and the result on the right. Use the shared timeline to scrub both videos, or enlarge either side. The sound control plays only the result. Use the link button to share one project.
+[Compare 6 motion projects](https://skills.radea.ai.id/examples) by Radea × GPT 6.3 Astra Persistent. Each pair shows the reference on the left and the result on the right. Use the shared timeline to scrub both videos, or enlarge either side. The sound control plays only the result. Use the link button to share one project.
 
-Full references play at a speed that matches the result’s duration. [Ask Radea AI](https://skills.radea.ai.id/examples#assistant) opens the gallery. Sela compares its 30 fps draft with the 60 fps render. Creator links appear next to the reference when the original post is available.
+Full references play at a speed that matches the result’s duration. [Ask Radea AI](https://skills.radea.ai.id/examples#assistant) opens the gallery. Creator links appear next to the reference when the original post is available.
 
 ## Run the website
 
@@ -69,7 +69,7 @@ npm ci
 npm run dev
 ```
 
-The first website build or dev session restores about 57 MiB of video from the published site and verifies each file against [films.json](site/films.json). Run `npm run media` to restore missing files separately. The skill installer skips those videos.
+The first website build or dev session restores about 56 MiB of video from the published site and verifies each file against [films.json](site/films.json). Run `npm run media` to restore missing files separately. The skill installer skips those videos.
 
 Use `npm run build` to output the static site in `site/dist`. With Playwright Chromium and WebKit installed, run `npm test` and `PW_BROWSER=webkit npm test`. The website is independent of the skill installation.
 
