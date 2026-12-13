@@ -4,7 +4,7 @@
 
 Turn a reference clip or a short brief into editable motion graphics with a coding agent. Use Rift Motion to plan shots, match timing, animate your assets and review the rendered MP4.
 
-[![Rift Motion — open the motion gallery](site/public/social.png)](https://skills.radea.ai.id/examples)
+[![Rift Motion — open the motion gallery](https://skills.radea.ai.id/social.png)](https://skills.radea.ai.id/examples)
 
 ## Quick start
 
@@ -59,8 +59,8 @@ The agent measures timing and tracks visible details, then rebuilds the scene wi
 - [Reference questions](skills/rift-motion/references/questions.md) and [original art direction](skills/rift-motion/references/direction.md)
 - [Analyze a clip](skills/rift-motion/references/analysis.md) and [track and compare motion](skills/rift-motion/references/matching.md)
 - [Render a project and mix audio](skills/rift-motion/references/production.md)
-- [Contribute](CONTRIBUTING.md) and [run the website locally](site/README.md)
+- [Contribute](CONTRIBUTING.md)
 
 ## License
 
-Radea’s original code, skill instructions and documentation use the [MIT License](LICENSE). See [media credits and third-party notices](NOTICE.md) for the separate terms covering showcase media, fonts and dependencies.
+Radea’s original code, skill instructions and documentation use the [MIT License](LICENSE). See [third-party notices](NOTICE.md) for the separate terms covering showcase media, fonts and dependencies.

@@ -1,6 +1,6 @@
 # Contributing to Rift Motion
 
-Use the [installation guide](README.md#quick-start) to try the skills. For website changes, follow the [site setup guide](site/README.md).
+Use the [installation guide](README.md#quick-start) to try the skills.
 
 ## Find the right files
 
@@ -11,7 +11,6 @@ Use the [installation guide](README.md#quick-start) to try the skills. For websi
 | [Core scripts](skills/rift-motion/scripts) | Video inspection, tracking, project generation and comparison |
 | [Templates](skills/rift-motion/assets) | Starter and reference-based Canvas projects |
 | [Plugin manifest](.claude-plugin/plugin.json) | Skill discovery and plugin metadata |
-| [site](site) | Public website, examples and playback tests |
 
 ## Check a change
 
@@ -22,12 +21,13 @@ npx skills add . --list
 node skills/rift-motion/scripts/rift.mjs --help
 ```
 
-For a change to the study or project generator, use the bundled four-second demo. Run this in a POSIX shell with Node.js 22+, FFmpeg and ffprobe installed.
+For a change to the study or project generator, download the four-second demo from the public documentation. Run this in a POSIX shell with Node.js 22+, FFmpeg and ffprobe installed.
 
 ```sh
 work=$(mktemp -d)
 cli=skills/rift-motion/scripts/rift.mjs
-node "$cli" study site/public/comparison.mp4 "$work/study" --frames 60
+curl -fsSL https://skills.radea.ai.id/comparison.mp4 -o "$work/demo.mp4"
+node "$cli" study "$work/demo.mp4" "$work/study" --frames 60
 node "$cli" project "$work/study" "$work/film"
 ```
 

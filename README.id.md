@@ -4,7 +4,7 @@
 
 Buat motion graphic yang bisa diedit dari video referensi atau deskripsi singkat. Rift Motion membantu agen coding menyusun adegan, mengikuti tempo referensi, menganimasikan aset, dan memeriksa hasil ekspor MP4.
 
-[![Rift Motion — buka galeri video](site/public/social.png)](https://skills.radea.ai.id/examples)
+[![Rift Motion — buka galeri video](https://skills.radea.ai.id/social.png)](https://skills.radea.ai.id/examples)
 
 ## Mulai di sini
 
@@ -59,8 +59,8 @@ Agen mengukur waktu dan melacak detail yang terlihat, lalu membuat ulang adegan 
 - [Pertanyaan referensi](skills/rift-motion/references/questions.md) dan [konsep orisinal](skills/rift-motion/references/direction.md)
 - [Analisis video](skills/rift-motion/references/analysis.md) dan [perbandingan gerak](skills/rift-motion/references/matching.md)
 - [Render video dan pengolahan audio](skills/rift-motion/references/production.md)
-- [Cara berkontribusi](CONTRIBUTING.md) dan [menjalankan situs secara lokal](site/README.md)
+- [Cara berkontribusi](CONTRIBUTING.md)
 
 ## Lisensi
 
-Kode asli, instruksi skill dan dokumentasi karya Radea menggunakan [lisensi MIT](LICENSE). Baca [kredit media dan pemberitahuan pihak ketiga](NOTICE.md) untuk ketentuan terpisah terkait media galeri, font dan dependensi.
+Kode asli, instruksi skill dan dokumentasi karya Radea menggunakan [lisensi MIT](LICENSE). Baca [pemberitahuan pihak ketiga](NOTICE.md) untuk ketentuan terpisah terkait media galeri, font dan dependensi.
