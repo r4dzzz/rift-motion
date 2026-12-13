@@ -5,3 +5,16 @@ coverage/
 *.log
 .env*
 .dev.vars*
+*.pem
+*.p12
+*.pfx
+*.key
+*.env
+*.env.*
+*.secret
+*.secrets
+.npmrc
+credentials*.json
+service-account*.json
+serviceAccount*.json
+.wrangler/

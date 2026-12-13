@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "rift-provider-token"
+description = "Payment, receipt or AI credential"
+regex = '''\b(?:bp_(?:live|test)_[a-zA-Z0-9_-]{16,}|bpt_[a-zA-Z0-9_-]{16,}|RM-[a-f0-9]{32}\.[a-f0-9]{64}|AQ\.[A-Za-z0-9_-]{40,})'''

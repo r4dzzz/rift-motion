@@ -75,3 +75,7 @@ The agent measures timing and tracks visible details, then rebuilds the scene wi
 ## License
 
 Radea’s original code, skill instructions and documentation use the [MIT License](LICENSE). See [third-party notices](NOTICE.md) for the separate terms covering showcase media, fonts and dependencies.
+
+### Secret checks
+
+Install Gitleaks 8.30.1 on your PATH and run `git config --local core.hooksPath .githooks` to check staged changes. Keep credentials outside version control. Scan history with `gitleaks git --log-opts=--all --redact`.

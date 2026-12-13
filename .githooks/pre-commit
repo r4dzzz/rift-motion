@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+if git diff --cached --name-only --diff-filter=ACMR | grep -Eiq '(^|/)(\.dev\.vars|\.env|\.npmrc|credentials.*\.json|service[-_]?account.*\.json)(\.|$)|\.(key|pem|pfx|p12|env|secret|secrets)$'; then
+  echo "Remove credential files from the index before committing." >&2
+  exit 1
+fi
+PATH="$HOME/.local/bin:$PATH"
+export PATH
+exec gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml
