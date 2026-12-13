@@ -1,10 +1,17 @@
 # Rift Motion
 
-[English](README.md) · [Bahasa Indonesia](README.id.md) · [Website](https://skills.radea.ai.id) · [Examples](https://skills.radea.ai.id/examples) · [Docs](https://skills.radea.ai.id/docs) · [MIT](LICENSE)
+[![MIT](docs/badges/mit.svg)](LICENSE) [![JavaScript](docs/badges/javascript.svg)](skills/rift-motion/assets/starter) [![Node.js 22+](docs/badges/node.svg)](https://nodejs.org/) [![npm](docs/badges/npm.svg)](https://www.npmjs.com/) [![FFmpeg](docs/badges/ffmpeg.svg)](https://ffmpeg.org/)
+
+[English](README.md) · [Bahasa Indonesia](README.id.md) · [Website](https://skills.radea.ai.id) · [Examples](https://skills.radea.ai.id/examples) · [Docs](https://skills.radea.ai.id/docs)
 
 Turn a reference clip or a short brief into editable motion graphics with a coding agent. Use Rift Motion to plan shots, match timing, animate your assets and review the rendered MP4.
 
-[![Rift Motion — open the motion gallery](https://skills.radea.ai.id/social.png)](https://skills.radea.ai.id/examples)
+## Video examples
+
+| **Ask Radea AI** · 0:27 | **Eureka Launch** · 0:30 |
+| :---: | :---: |
+| [![Watch Ask Radea AI](docs/previews/assistant.gif)](https://skills.radea.ai.id/films/assistant.mp4) | [![Watch Eureka Launch](docs/previews/launch.gif)](https://skills.radea.ai.id/films/launch.mp4) |
+| [▶ Watch MP4](https://skills.radea.ai.id/films/assistant.mp4) · [Compare with reference](https://skills.radea.ai.id/examples#assistant) | [▶ Watch MP4](https://skills.radea.ai.id/films/launch.mp4) · [Compare with reference](https://skills.radea.ai.id/examples#launch) |
 
 ## Quick start
 
@@ -61,7 +68,7 @@ The installer verifies SHA-256. Use `RIFT_SFX_DIR` to select another directory. 
 
 ## See the results
 
-[Watch Ask Radea AI](https://skills.radea.ai.id/examples#assistant) or [browse all six projects](https://skills.radea.ai.id/examples). The shared timeline controls the reference on the left and the result on the right. Explore individual effects in the [motion library](https://skills.radea.ai.id/library).
+[Browse all six projects](https://skills.radea.ai.id/examples). The shared timeline controls the reference on the left and the result on the right. Explore individual effects in the [motion library](https://skills.radea.ai.id/library).
 
 The agent measures timing and tracks visible details, then rebuilds the scene with editable layers. Hidden objects, perspective changes and complex shapes may require manual keyframes.
 

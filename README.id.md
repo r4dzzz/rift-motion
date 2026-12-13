@@ -1,10 +1,17 @@
 # Rift Motion
 
-[English](README.md) · [Bahasa Indonesia](README.id.md) · [Situs](https://skills.radea.ai.id) · [Contoh hasil](https://skills.radea.ai.id/examples) · [Panduan](https://skills.radea.ai.id/docs?lang=id#questions) · [MIT](LICENSE)
+[![MIT](docs/badges/mit.svg)](LICENSE) [![JavaScript](docs/badges/javascript.svg)](skills/rift-motion/assets/starter) [![Node.js 22+](docs/badges/node.svg)](https://nodejs.org/) [![npm](docs/badges/npm.svg)](https://www.npmjs.com/) [![FFmpeg](docs/badges/ffmpeg.svg)](https://ffmpeg.org/)
+
+[English](README.md) · [Bahasa Indonesia](README.id.md) · [Situs](https://skills.radea.ai.id) · [Contoh hasil](https://skills.radea.ai.id/examples) · [Panduan](https://skills.radea.ai.id/docs?lang=id#questions)
 
 Buat motion graphic yang bisa diedit dari video referensi atau deskripsi singkat. Rift Motion membantu agen coding menyusun adegan, mengikuti tempo referensi, menganimasikan aset, dan memeriksa hasil ekspor MP4.
 
-[![Rift Motion — buka galeri video](https://skills.radea.ai.id/social.png)](https://skills.radea.ai.id/examples)
+## Contoh video
+
+| **Ask Radea AI** · 0:27 | **Eureka Launch** · 0:30 |
+| :---: | :---: |
+| [![Tonton Ask Radea AI](docs/previews/assistant.gif)](https://skills.radea.ai.id/films/assistant.mp4) | [![Tonton Eureka Launch](docs/previews/launch.gif)](https://skills.radea.ai.id/films/launch.mp4) |
+| [▶ Tonton MP4](https://skills.radea.ai.id/films/assistant.mp4) · [Bandingkan dengan referensi](https://skills.radea.ai.id/examples#assistant) | [▶ Tonton MP4](https://skills.radea.ai.id/films/launch.mp4) · [Bandingkan dengan referensi](https://skills.radea.ai.id/examples#launch) |
 
 ## Mulai di sini
 
@@ -61,7 +68,7 @@ Instalasi memeriksa SHA-256. Gunakan `RIFT_SFX_DIR` untuk memilih folder lain. L
 
 ## Lihat hasilnya
 
-[Tonton Ask Radea AI](https://skills.radea.ai.id/examples#assistant) atau [lihat keenam proyek](https://skills.radea.ai.id/examples). Geser satu garis waktu untuk membandingkan referensi di kiri dengan hasil di kanan. Kamu juga bisa [melihat pilihan animasi](https://skills.radea.ai.id/library).
+[Lihat keenam proyek](https://skills.radea.ai.id/examples). Geser satu garis waktu untuk membandingkan referensi di kiri dengan hasil di kanan. Kamu juga bisa [melihat pilihan animasi](https://skills.radea.ai.id/library).
 
 Agen mengukur waktu dan melacak detail yang terlihat, lalu membuat ulang adegan dalam lapisan yang bisa diedit. Objek yang tertutup, perubahan perspektif dan bentuk rumit mungkin perlu penyesuaian manual.
 

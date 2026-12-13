@@ -9,3 +9,5 @@ The [Canvas starter](skills/rift-motion/assets/starter/package-lock.json) uses @
 The MIT grant excludes brand marks and media shown on the [public website](https://skills.radea.ai.id). The [gallery](https://skills.radea.ai.id/examples) credits the reference creators alongside each project. Check the source terms before reusing their work.
 
 The optional [Rift SFX audio library](https://skills.radea.ai.id/checkout) contains third-party recordings from the supplied SFX Pack and Rensei collection. The MIT license does not apply to these recordings. The index retains original filenames to assist identification. Check usage rights for each recording before publication.
+
+The README video previews are excerpts of the gallery renders and excluded from the MIT grant. Badges were generated with Shields.io using Simple Icons. Brand marks belong to their respective owners.
