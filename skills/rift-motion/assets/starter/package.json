@@ -1,0 +1,13 @@
+{
+  "name": "rift-motion-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node render.mjs preview",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@fontsource/plus-jakarta-sans": "5.3.1"
+  }
+}

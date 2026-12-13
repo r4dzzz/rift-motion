@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rift Motion"
+  short_description: "Reka ulang gerak dan transisi dari tautan atau video"
+  default_prompt: "Gunakan $rift-motion untuk membuat ulang animasi dari referensi saya, cocokkan gerak dan transisinya, lalu periksa hasilnya berdampingan."

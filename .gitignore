@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+.wrangler/
+.vite/
+coverage/
+*.log
+.env*
+.dev.vars*
+playwright-report/
+test-results/
