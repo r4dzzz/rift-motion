@@ -50,7 +50,14 @@ Use Node.js 22+ and npm. Local video processing needs FFmpeg with libx264 and ff
 
 ## Local sound effects
 
-Install `rift-sfx` alongside `rift-motion`. Put unpacked audio in `~/.local/share/rift-motion/sfx` or set `RIFT_SFX_DIR` to your audio folder. The [search helper](skills/rift-sfx/SKILL.md#find-effects) finds local samples without uploading them. The repository includes no third-party sound packs.
+Install `rift-sfx` alongside `rift-motion`. When effects are requested and no local library is available, the skill can fetch the [4,008-sample pack](https://github.com/r4dzzz/rift-motion/releases/tag/sfx-v1) once. Run the following from the repository root for a manual install. Requires Node.js 22+, tar and about 600 MiB of working space.
+
+```sh
+node skills/rift-sfx/scripts/library.mjs --install
+node skills/rift-sfx/scripts/library.mjs "whoosh"
+```
+
+The installer verifies SHA-256. Use `RIFT_SFX_DIR` to select another directory. Third-party audio is excluded from the MIT license.
 
 ## See the results
 

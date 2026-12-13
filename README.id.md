@@ -50,7 +50,14 @@ Gunakan Node.js 22+ dan npm. Untuk mengolah video lokal, siapkan FFmpeg dengan l
 
 ## Efek suara lokal
 
-Pasang `rift-sfx` bersama `rift-motion`. Ekstrak audio ke `~/.local/share/rift-motion/sfx` atau arahkan `RIFT_SFX_DIR` ke folder audio. [Alat pencarian](skills/rift-sfx/SKILL.md#find-effects) mencari sampel di perangkat tanpa mengunggahnya. Paket suara pihak ketiga tidak disertakan di repo.
+Pasang `rift-sfx` bersama `rift-motion`. Saat efek suara diperlukan dan pustaka lokal belum tersedia, skill bisa mengunduh [paket 4.008 sampel](https://github.com/r4dzzz/rift-motion/releases/tag/sfx-v1) sekali. Untuk memasang manual, jalankan perintah berikut dari folder utama repo. Siapkan Node.js 22+, tar, dan ruang kosong sekitar 600 MiB.
+
+```sh
+node skills/rift-sfx/scripts/library.mjs --install
+node skills/rift-sfx/scripts/library.mjs "whoosh"
+```
+
+Instalasi memeriksa SHA-256. Gunakan `RIFT_SFX_DIR` untuk memilih folder lain. Lisensi MIT tidak mencakup audio pihak ketiga.
 
 ## Lihat hasilnya
 
