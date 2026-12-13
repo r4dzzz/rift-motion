@@ -50,10 +50,10 @@ Gunakan Node.js 22+ dan npm. Untuk mengolah video lokal, siapkan FFmpeg dengan l
 
 ## Efek suara lokal
 
-Pasang `rift-sfx` bersama `rift-motion`. Saat efek suara diperlukan dan pustaka lokal belum tersedia, skill bisa mengunduh [paket 4.008 sampel](https://github.com/r4dzzz/rift-motion/releases/tag/sfx-v1) sekali. Untuk memasang manual, jalankan perintah berikut dari folder utama repo. Siapkan Node.js 22+, tar, dan ruang kosong sekitar 600 MiB.
+Pakai koleksi suara sendiri secara gratis melalui `RIFT_SFX_DIR`. [Rift SFX v1](https://skills.radea.ai.id/checkout) berisi 4.008 sampel seharga Rp20.000 sekali bayar. Unduh arsip melalui kuitansi yang dikirim ke email. Jaga kerahasiaan tautannya. Jalankan perintah berikut dari folder utama repo dengan Node.js 22+ dan tar.
 
 ```sh
-node skills/rift-sfx/scripts/library.mjs --install
+node skills/rift-sfx/scripts/library.mjs --install "$HOME/Downloads/rift-sfx-v1.tar.gz"
 node skills/rift-sfx/scripts/library.mjs "whoosh"
 ```
 

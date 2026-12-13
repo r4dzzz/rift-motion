@@ -1,12 +1,11 @@
-// Optional public audio pack. Stage on the destination filesystem and verify before extraction.
+// Optional purchased audio pack. Stage on the destination filesystem and verify before extraction.
 import { createHash } from 'node:crypto'
-import { createReadStream, createWriteStream } from 'node:fs'
-import { mkdir, mkdtemp, readFile, rename, rm, stat } from 'node:fs/promises'
-import { pipeline } from 'node:stream/promises'
+import { createReadStream } from 'node:fs'
+import { copyFile, mkdir, mkdtemp, readFile, rename, rm, stat } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 
-const url = 'https://github.com/r4dzzz/rift-motion/releases/download/sfx-v1/rift-sfx-v1.tar.gz'
+const checkout = 'https://skills.radea.ai.id/checkout'
 const expected = '185e8bb31073aef3413d8a7188ac41fe6c7c7bdd7c2f771f440f99a7ace50d11'
 const pack = 'drive-20261213'
 
@@ -20,20 +19,25 @@ async function check(root) {
   }
 }
 
-export async function install(root) {
+export async function install(root, source = process.env.RIFT_SFX_ARCHIVE) {
   const target = join(root, pack)
   await mkdir(root, { recursive: true })
   try {
     await stat(target)
   } catch (error) {
     if (error.code !== 'ENOENT') throw error
+    if (!source)
+      throw Error(
+        'Rift SFX v1 requires a purchased archive. Open ' +
+          checkout +
+          ' or use your receipt. Run library.mjs --install /path/to/rift-sfx-v1.tar.gz. Your own audio remains free.',
+      )
+    const info = await stat(source)
+    if (!info.isFile() || info.size !== 265169756) throw Error('Expected the original Rift SFX v1 archive')
     const tmp = await mkdtemp(join(root, '.rift-download-'))
     try {
       const archive = join(tmp, 'pack.tar.gz')
-      console.error('Downloading Rift SFX v1 (253 MiB) from GitHub Releases…')
-      const res = await fetch(url, { signal: AbortSignal.timeout(900000) })
-      if (!res.ok) throw Error('Audio pack download failed (HTTP ' + res.status + ')')
-      await pipeline(res.body, createWriteStream(archive, { flags: 'wx' }))
+      await copyFile(source, archive)
       const hash = createHash('sha256')
       for await (const chunk of createReadStream(archive)) hash.update(chunk)
       if (hash.digest('hex') !== expected) throw Error('Audio pack checksum mismatch')

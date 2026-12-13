@@ -50,10 +50,10 @@ Use Node.js 22+ and npm. Local video processing needs FFmpeg with libx264 and ff
 
 ## Local sound effects
 
-Install `rift-sfx` alongside `rift-motion`. When effects are requested and no local library is available, the skill can fetch the [4,008-sample pack](https://github.com/r4dzzz/rift-motion/releases/tag/sfx-v1) once. Run the following from the repository root for a manual install. Requires Node.js 22+, tar and about 600 MiB of working space.
+Use your own audio for free with `RIFT_SFX_DIR`. The optional [Rift SFX v1 pack](https://skills.radea.ai.id/checkout) contains 4,008 samples for a one-time Rp20,000 payment. Download the archive from your private receipt. Keep the receipt link private. Install it from the repository root using Node.js 22+ and tar.
 
 ```sh
-node skills/rift-sfx/scripts/library.mjs --install
+node skills/rift-sfx/scripts/library.mjs --install "$HOME/Downloads/rift-sfx-v1.tar.gz"
 node skills/rift-sfx/scripts/library.mjs "whoosh"
 ```
 

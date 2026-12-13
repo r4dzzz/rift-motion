@@ -1,4 +1,4 @@
-// Only --install accesses the network. Search and copy operate locally.
+// Installation, search and copy operate locally.
 import { homedir } from 'node:os'
 import { join, resolve, relative, basename, sep } from 'node:path'
 import { existsSync, readdirSync, readFileSync, copyFileSync, constants, mkdirSync } from 'node:fs'
@@ -7,18 +7,23 @@ const root = resolve(process.env.RIFT_SFX_DIR || join(homedir(), '.local/share/r
 let [query, dest] = process.argv.slice(2)
 if (!query || query === '--help') {
   console.log(
-    'node library.mjs --install  |  node library.mjs "click"  |  node library.mjs --list  |  node library.mjs "click" ./sounds',
+    'node library.mjs --install ARCHIVE.tar.gz  |  node library.mjs "click"  |  node library.mjs --list  |  node library.mjs "click" ./sounds',
   )
   process.exit(0)
 }
 if (query === '--install') {
   const { install } = await import('./install-pack.mjs')
-  await install(root)
+  try {
+    await install(root, dest)
+  } catch (err) {
+    console.error(err.message)
+    process.exit(1)
+  }
   query = '--list'
 }
 if (!existsSync(root)) {
   console.error(
-    'No local library. Run library.mjs --install or set RIFT_SFX_DIR to a folder of unpacked effects.',
+    'No local library. Run library.mjs --install ARCHIVE.tar.gz or set RIFT_SFX_DIR to a folder of unpacked effects.',
   )
   process.exit(1)
 }
