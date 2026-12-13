@@ -1,76 +1,66 @@
 # Rift Motion
 
-Create editable motion graphics with a coding agent. Start with a video, a link or a brief. If the motion is still open, the agent asks whether to follow a reference or create an original concept.
+[English](README.md) · [Bahasa Indonesia](README.id.md) · [Website](https://skills.radea.ai.id) · [Examples](https://skills.radea.ai.id/examples) · [Docs](https://skills.radea.ai.id/docs) · [MIT](LICENSE)
 
-[Website](https://skills.radea.ai.id) · [Video examples](https://skills.radea.ai.id/examples) · [Motion library](https://skills.radea.ai.id/library) · [Documentation](https://skills.radea.ai.id/docs)
+Turn a reference clip or a short brief into editable motion graphics with a coding agent. Use Rift Motion to plan shots, match timing, animate your assets and review the rendered MP4.
 
-## Install
+[![Rift Motion — open the motion gallery](site/public/social.png)](https://skills.radea.ai.id/examples)
+
+## Quick start
 
 ```sh
 npx skills add r4dzzz/rift-motion
 ```
 
-In an interactive terminal, use the arrow keys to navigate, **Space** to select and **Enter** to continue. Choose **rift-motion** for the entire video workflow, or use **Select All** to get the specialist commands too. Confirm your installation scope and any agent or installation method prompts. Start a new agent session.
+1. Select **rift-motion** for the full workflow. Use the arrow keys to move, Space to select and Enter to confirm. Choose **Select All** if you also want the five specialist skills.
+2. Choose your agent and installation scope. Start a new agent session.
+3. Attach your footage, logo or product screens and try a prompt.
 
-| Skill | When to use it |
+> $rift-motion Make a 20-second product launch from the attached clip. Match the camera moves and cuts, use my screenshots and add sound effects only. Deliver an MP4, an editable project and a side-by-side comparison.
+
+**No reference yet?** The agent asks for a video link, an upload, a local path or an original direction. You can also request an original concept directly. [Try the question](https://skills.radea.ai.id/docs#questions).
+
+<details>
+<summary>Install only the main skill for Codex or use a local checkout</summary>
+
+For a global Codex installation, run
+
+```sh
+npx skills add r4dzzz/rift-motion --skill rift-motion -a codex -g
+```
+
+From the root of a local checkout, run `npx skills add .`.
+
+</details>
+
+## Requirements
+
+Use Node.js 22+ and npm. Local video processing needs FFmpeg with libx264 and ffprobe. Add yt-dlp for supported public video links. Rea Video is optional. The local analysis scripts need no API key.
+
+## Choose a skill
+
+| Skill | What it does |
 | --- | --- |
-| [rift-motion](skills/rift-motion/SKILL.md) | Create the full video, from the reference question to delivery |
-| [rift-storyboard](skills/rift-storyboard/SKILL.md) | Time a shot list and identify the required assets |
-| [rift-transitions](skills/rift-transitions/SKILL.md) | Repair cuts and camera motion |
-| [rift-typography](skills/rift-typography/SKILL.md) | Animate titles and captions |
-| [rift-sfx](skills/rift-sfx/SKILL.md) | Add effects while copying the existing picture stream |
-| [rift-review](skills/rift-review/SKILL.md) | Check a finished export |
+| [rift-motion](skills/rift-motion/SKILL.md) | Guides the full workflow from brief to export |
+| [rift-storyboard](skills/rift-storyboard/SKILL.md) | Plans shots, timings and assets |
+| [rift-typography](skills/rift-typography/SKILL.md) | Animates titles and captions |
+| [rift-transitions](skills/rift-transitions/SKILL.md) | Refines cuts and camera movement |
+| [rift-sfx](skills/rift-sfx/SKILL.md) | Adds sound effects while preserving the video stream |
+| [rift-review](skills/rift-review/SKILL.md) | Checks the final render |
 
-To install only the main skill globally for Codex, run `npx skills add r4dzzz/rift-motion --skill rift-motion -a codex -g`. For an extracted copy, open the repository folder and run `npx skills add .`.
+## See the results
 
-## Start with a brief
+[Watch Ask Radea AI](https://skills.radea.ai.id/examples#assistant) or [browse all six projects](https://skills.radea.ai.id/examples). The shared timeline controls the reference on the left and the result on the right. Explore individual effects in the [motion library](https://skills.radea.ai.id/library).
 
-> $rift-motion Buat video peluncuran produk saya, 20 detik dengan SFX saja.
-
-With no reference or prior direction, the agent asks a short question in the user's language.
-
-> Ada referensi gerak yang ingin diikuti? Kirim link video, unggah file atau tulis path lokal, atau pilih konsep orisinal.
-
-A promised upload stays pending until the clip arrives. A clear reference or an explicit request for original motion skips this step. Later revisions retain the selected direction. Try the question in [Bahasa Indonesia](https://skills.radea.ai.id/docs?lang=id#questions) or [English](https://skills.radea.ai.id/docs#questions). Read the [decision guide](skills/rift-motion/references/questions.md).
-
-For a matched animation, attach your clip and brand assets.
-
-> $rift-motion Rebuild the attached clip with my logo. Follow its camera moves, cut timing and easing. Keep the layers editable. Export a silent MP4 and a side-by-side comparison.
-
-Use Node.js 22+, npm, FFmpeg with libx264, and ffprobe. Install yt-dlp for public video links. Rea Video is optional. The local measurement scripts need no API key. The generated Canvas project uses `npm ci`.
-
-## What the skill does
-
-- **Study** decodes real presentation timestamps, suggests shot boundaries and audio accents, and makes inspection sheets. Review cuts manually or import a Rea Video breakdown.
-- **Track** measures position and scale across a visible, high-contrast patch. Weak matches are flagged for correction.
-- **Project** prepares a timed Canvas project. Your agent reconstructs the scenes using editable layers and your assets. For a direct edit of your footage, the optional source plate preserves the surrounding image.
-- **Compare** aligns reference and render, identifies timing discrepancies and generates a visual comparison. Use `--verify` for full-size RGB frame hashes and decoded audio checks.
-
-Results depend on the reference and source assets. Perspective, occlusion and complex deformation require additional reconstruction. Keep reference footage, private project files and credentials out of shared repositories.
+The agent measures timing and tracks visible details, then rebuilds the scene with editable layers. Hidden objects, perspective changes and complex shapes may require manual keyframes.
 
 ## Guides
 
-- [Skill instructions](skills/rift-motion/SKILL.md)
-- [Reading a reference](skills/rift-motion/references/analysis.md)
-- [Motion transfer and verification](skills/rift-motion/references/matching.md)
-- [Production and sound](skills/rift-motion/references/production.md)
+- [Reference questions](skills/rift-motion/references/questions.md) and [original art direction](skills/rift-motion/references/direction.md)
+- [Analyze a clip](skills/rift-motion/references/analysis.md) and [track and compare motion](skills/rift-motion/references/matching.md)
+- [Render a project and mix audio](skills/rift-motion/references/production.md)
+- [Contribute](CONTRIBUTING.md) and [run the website locally](site/README.md)
 
-## Watch the examples
+## License
 
-[Compare 6 motion projects](https://skills.radea.ai.id/examples) by Radea × GPT 6.3 Astra Persistent. Each pair shows the reference on the left and the result on the right. Use the shared timeline to scrub both videos, or enlarge either side. The sound control plays only the result. Use the link button to share one project.
-
-Full references play at a speed that matches the result’s duration. [Ask Radea AI](https://skills.radea.ai.id/examples#assistant) opens the gallery. Creator links appear next to the reference when the original post is available.
-
-## Run the website
-
-```sh
-cd site
-npm ci
-npm run dev
-```
-
-The first website build or dev session restores about 56 MiB of video from the published site and verifies each file against [films.json](site/films.json). Run `npm run media` to restore missing files separately. The skill installer skips those videos.
-
-Use `npm run build` to output the static site in `site/dist`. With Playwright Chromium and WebKit installed, run `npm test` and `PW_BROWSER=webkit npm test`. The website is independent of the skill installation.
-
-The landing page and motion library use a transparent sheet of 16 original characters generated from text with ImageGen. The four-second comparison in Docs was made with the included tracker and renderer using these same characters. Font and physics engine licenses are in [site/public/licenses](https://github.com/r4dzzz/rift-motion/tree/main/site/public/licenses).
+Radea’s original code, skill instructions and documentation use the [MIT License](LICENSE). See [media credits and third-party notices](NOTICE.md) for the separate terms covering showcase media, fonts and dependencies.

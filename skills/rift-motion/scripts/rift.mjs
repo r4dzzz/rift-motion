@@ -29,7 +29,7 @@ const specs = {
 function kit(m, dest) {
   const dir = fresh(dest)
   const assets = fileURLToPath(new URL('../assets/', import.meta.url))
-  for (const name of ['package.json', 'package-lock.json'])
+  for (const name of ['package.json', 'package-lock.json', 'LICENSE'])
     copyFileSync(join(assets, 'starter', name), join(dir, name))
   for (const name of ['render.mjs', 'scene.mjs', 'motion.mjs'])
     copyFileSync(join(assets, 'match', name), join(dir, name))
