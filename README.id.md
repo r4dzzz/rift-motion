@@ -48,6 +48,10 @@ Gunakan Node.js 22+ dan npm. Untuk mengolah video lokal, siapkan FFmpeg dengan l
 | [rift-sfx](skills/rift-sfx/SKILL.md) | Menambahkan efek suara sambil mempertahankan gambar asli |
 | [rift-review](skills/rift-review/SKILL.md) | Memeriksa hasil akhir video |
 
+## Efek suara lokal
+
+Pasang `rift-sfx` bersama `rift-motion`. Ekstrak audio ke `~/.local/share/rift-motion/sfx` atau arahkan `RIFT_SFX_DIR` ke folder audio. [Alat pencarian](skills/rift-sfx/SKILL.md#find-effects) mencari sampel di perangkat tanpa mengunggahnya. Paket suara pihak ketiga tidak disertakan di repo.
+
 ## Lihat hasilnya
 
 [Tonton Ask Radea AI](https://skills.radea.ai.id/examples#assistant) atau [lihat keenam proyek](https://skills.radea.ai.id/examples). Geser satu garis waktu untuk membandingkan referensi di kiri dengan hasil di kanan. Kamu juga bisa [melihat pilihan animasi](https://skills.radea.ai.id/library).

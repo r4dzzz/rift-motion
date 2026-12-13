@@ -48,6 +48,10 @@ Use Node.js 22+ and npm. Local video processing needs FFmpeg with libx264 and ff
 | [rift-sfx](skills/rift-sfx/SKILL.md) | Adds sound effects while preserving the video stream |
 | [rift-review](skills/rift-review/SKILL.md) | Checks the final render |
 
+## Local sound effects
+
+Install `rift-sfx` alongside `rift-motion`. Put unpacked audio in `~/.local/share/rift-motion/sfx` or set `RIFT_SFX_DIR` to your audio folder. The [search helper](skills/rift-sfx/SKILL.md#find-effects) finds local samples without uploading them. The repository includes no third-party sound packs.
+
 ## See the results
 
 [Watch Ask Radea AI](https://skills.radea.ai.id/examples#assistant) or [browse all six projects](https://skills.radea.ai.id/examples). The shared timeline controls the reference on the left and the result on the right. Explore individual effects in the [motion library](https://skills.radea.ai.id/library).
