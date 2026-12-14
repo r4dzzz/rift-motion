@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { loadImage, Image, GlobalFonts } from '@napi-rs/canvas'
+import { drawText } from './type.mjs'
 
 export const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 export const timeline = read('timing.json')
@@ -70,19 +71,21 @@ function geometry(c, p) {
   c.translate(p.x ?? 0, p.y ?? 0)
   c.rotate(((p.angle ?? 0) * Math.PI) / 180)
   c.scale((p.scale ?? 1) * (p.scaleX ?? 1), (p.scale ?? 1) * (p.scaleY ?? 1))
+  if (p.pivotX || p.pivotY) c.translate(-(p.pivotX ?? 0), -(p.pivotY ?? 0))
 }
 function localAsset(file) {
   if (typeof file !== 'string' || /^[a-z]+:|^\/\//i.test(file))
     throw Error('Use a local asset path in the project')
   return file
 }
-export async function loadLayers(list) {
-  const tracks = new Map(),
-    fonts = new Set()
+export async function loadLayers(list, resources = { tracks: new Map(), fonts: new Set() }) {
+  if (!Array.isArray(list)) throw Error('Expected a list of layers')
+  const { tracks, fonts } = resources
   const layers = []
   for (const spec of list) {
-    if (!['fill', 'rect', 'text', 'image'].includes(spec.type))
+    if (!['fill', 'rect', 'text', 'image', 'group'].includes(spec.type))
       throw Error('Unsupported layer type ' + spec.type)
+    const children = spec.type === 'group' ? await loadLayers(spec.layers, resources) : null
     if (spec.track && !tracks.has(spec.track)) tracks.set(spec.track, loadTrack(localAsset(spec.track)))
     const track = tracks.get(spec.track)
     const image = spec.type === 'image' ? await loadImage(localAsset(spec.file)) : null
@@ -92,10 +95,11 @@ export async function loadLayers(list) {
             .trim()
             .replace(/^<\?xml.*?\?>/, '')
         : null
-    if (spec.fontFile && !fonts.has(spec.fontFile)) {
+    const fontId = JSON.stringify([spec.fontFile, spec.family])
+    if (spec.fontFile && !fonts.has(fontId)) {
       if (!GlobalFonts.registerFromPath(localAsset(spec.fontFile), spec.family))
         throw Error('Font failed to load')
-      fonts.add(spec.fontFile)
+      fonts.add(fontId)
     }
     if (spec.keys?.some((k, i) => !Number.isFinite(at(k)) || (i > 0 && at(k) <= at(spec.keys[i - 1]))))
       throw Error('Layer keys must be ordered by source frame or seconds')
@@ -115,6 +119,7 @@ export async function loadLayers(list) {
       if (track) geometry(c, sample(track.keys, s.t))
       const p = { ...spec, ...sample(spec.keys, s.t) }
       geometry(c, p)
+      if (children) children(c, s)
       c.fillStyle = p.color ?? '#000'
       if (p.type === 'fill') c.fillRect(0, 0, s.W, s.H)
       if (p.type === 'image') {
@@ -129,12 +134,7 @@ export async function loadLayers(list) {
         c.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, p.radius ?? 0)
         c.fill()
       }
-      if (p.type === 'text') {
-        c.textAlign = p.align ?? 'center'
-        c.textBaseline = p.baseline ?? 'middle'
-        c.font = p.font ?? (p.size ?? 48) + 'px "' + (p.family ?? 'sans-serif') + '"'
-        c.fillText(p.text, 0, 0)
-      }
+      if (p.type === 'text') drawText(c, p)
       c.restore()
     })
   }

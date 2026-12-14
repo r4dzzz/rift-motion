@@ -21,6 +21,28 @@ export function check(ok, message) {
 }
 export const rnd = (n, digits = 6) => Number(n.toFixed(digits))
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
+export function displayBox(value, meta) {
+  const fields = String(value || '').split(',')
+  const box = fields.map(Number)
+  const [left, top, width, height] = box
+  check(
+    fields.length === 4 &&
+      fields.every((v) => v.trim()) &&
+      box.every(Number.isFinite) &&
+      width > 0 &&
+      height > 0 &&
+      left >= 0 &&
+      top >= 0 &&
+      left + width <= meta.width &&
+      top + height <= meta.height,
+    'Use --box left,top,width,height in displayed source pixels',
+  )
+  return box
+}
+export function parseColor(value) {
+  check(/^#?[a-f0-9]{6}$/i.test(value), 'Use an RGB hex color such as #c0ff32')
+  return value.match(/[a-f0-9]{2}/gi).map((pair) => parseInt(pair, 16))
+}
 export function fresh(path) {
   const dir = resolve(path)
   mkdirSync(resolve(dir, '..'), { recursive: true })

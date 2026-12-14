@@ -44,7 +44,7 @@ export function extract(file, m, dir, ns) {
   )
 }
 
-async function thumbs(file, m, ids, w, h) {
+export async function thumbs(file, m, ids, w, h) {
   const frames = new Map()
   const n = await rawFrames(
     file,
@@ -57,7 +57,7 @@ async function thumbs(file, m, ids, w, h) {
   return frames
 }
 
-function mosaic(dir, name, rows, w, h) {
+export function mosaic(dir, name, rows, w, h) {
   const gap = 4,
     W = (w + gap) * rows[0].length + gap,
     H = (h + gap) * rows.length + gap

@@ -40,6 +40,16 @@ From the root of a local checkout, run `npx skills add .`.
 
 </details>
 
+## Match fonts and movement in v1.3
+
+Update an existing global installation with `npx skills update rift-motion -g`. For a project installation, run `npx skills update rift-motion -p` inside that project. Start a new agent session.
+
+> $rift-motion Follow the attached clip. Match the headline, the pauses between letters and the rotating card. Keep the cursor synced to each click. Use my brand assets and show me the comparison.
+
+- [Compare fonts](skills/rift-motion/references/typography.md) against a sharp frame from a video or supported public link. Inspect the shortlist and use the editable text layer with measured spacing, weight, baseline and size. A visual match is an estimate. Include your font files for a more reliable result.
+- [Track motion](skills/rift-motion/references/matching.md) forward and backward from a clear pose. Follow position, zoom and rotation, or isolate a colored cursor. Check weak matches on a contact sheet and fix obscured frames.
+- Attach type and icons to a moving group, set its pivot, or sample motion blur inside each shot. For a stationary typing effect, measure when each letter actually appears.
+
 ## Requirements
 
 Use Node.js 22+ and npm. Local video processing needs FFmpeg with libx264 and ffprobe. Add yt-dlp for supported public video links. Rea Video is optional. The local analysis scripts need no API key.

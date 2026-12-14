@@ -1,11 +1,19 @@
 ---
 name: rift-typography
-description: Animate title cards, word reveals, typewriter UI and timed captions in an existing film or a new type study. Use for kinetic typography, animated captions, and Indonesian “animasi teks per kata”.
+description: Match a reference video's lettering and animate title cards, word reveals, typewriter UI and timed captions. Use for kinetic typography, animated captions, “tiru font video” and “animasi teks per kata”.
 ---
 
 # Rift Typography
 
 For a new motion brief, check current and prior attachments, paths and relevant links. If the user has neither supplied a motion reference nor chosen original direction, ask in their language before designing. Offer a video URL, upload or path, or an original concept. A promised file is still pending. Wait for their answer. Reuse prior choices on revisions. Specific changes to an existing edit do not require a separate style reference.
+
+## Match a reference face
+
+Pick a sharp hold from the actual file or linked video. Inspect a whole word and a second sample in the same style. Measure baseline, cap height, x-height, weight, italic angle, spacing, wrapping and line height. Separate custom logo artwork from live text. Preserve a confirmed brand font.
+
+When the companion `rift-motion` skill is available, use its `references/typography.md` and `font` command to compare one original line at a time. Inspect the ranked preview, then use the editable layer. Use `--reveal` for stationary typing or `--track` for text attached to a moving target. Apply replacement copy after fitting.
+
+When working independently, render the exact source word with each plausible local face at matching ink height. Compare glyph contours, counters, baseline and width side by side. Check the closest face on a different word. Describe uncertain substitutions as estimates and never redistribute restricted fonts.
 
 ## Build readable time-based type
 

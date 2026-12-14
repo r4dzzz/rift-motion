@@ -21,6 +21,8 @@ npx skills add . --list
 node skills/rift-motion/scripts/rift.mjs --help
 ```
 
+Run `node --test tests/reference.test.mjs` with Node.js 22+, npm, FFmpeg with libx264 and ffprobe. The test installs the starter's locked packages in a temporary directory and builds a short fixture. It checks font selection and typing cues, camera and cursor paths, rotation, weak matches, editable layers, rendering and cuts. Use `RIFT_KEEP_TEST=1` to retain the fixtures for inspection.
+
 For a change to the study or project generator, download the four-second demo from the public documentation. Run this in a POSIX shell with Node.js 22+, FFmpeg and ffprobe installed.
 
 ```sh
@@ -29,9 +31,11 @@ cli=skills/rift-motion/scripts/rift.mjs
 curl -fsSL https://skills.radea.ai.id/comparison.mp4 -o "$work/demo.mp4"
 node "$cli" study "$work/demo.mp4" "$work/study" --frames 60
 node "$cli" project "$work/study" "$work/film"
+node "$cli" track "$work/study" "$work/film/robot.json" --frames 0-59 \
+  --anchor 19 --box 110,74,196,188 --rotate --review "$work/robot-check"
 ```
 
-Inspect the timing and empty layer list in the generated project. Follow the [matching guide](skills/rift-motion/references/matching.md) to add layers and render the scene.
+Inspect `robot-check/track.jpg` and the timing in the generated project. Follow the [matching guide](skills/rift-motion/references/matching.md) to add layers and render the scene.
 
 ## Submit a change
 

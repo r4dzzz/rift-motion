@@ -40,6 +40,16 @@ Jika sudah mengunduh repo, jalankan `npx skills add .` dari folder utama repo.
 
 </details>
 
+## Mencocokkan font dan gerakan di v1.3
+
+Untuk instalasi global, jalankan `npx skills update rift-motion -g`. Kalau skill terpasang di satu proyek, jalankan `npx skills update rift-motion -p` di folder proyek itu. Lalu buka sesi agen baru.
+
+> $rift-motion Ikuti video terlampir. Cocokkan font judul, jeda ketikan, dan putaran kartu. Sinkronkan kursor dengan tiap klik. Pakai aset brand saya dan sertakan video perbandingan.
+
+- [Bandingkan font](skills/rift-motion/references/typography.md) dengan frame yang jelas dari video atau tautan publik yang didukung. Periksa kandidat secara berdampingan dan gunakan layer teks yang bisa diedit. Ukuran, ketebalan, jarak huruf, dan garis dasar diukur dari tampilan teks. Hasilnya berupa perkiraan. Sertakan file font asli jika tersedia.
+- [Lacak gerakan](skills/rift-motion/references/matching.md) maju dan mundur dari satu frame yang jelas. Ikuti posisi, zoom dan rotasi objek, atau lacak kursor berdasarkan warna. Periksa frame yang ditandai saat objek tertutup atau sulit dilacak.
+- Gabungkan teks dan ikon dalam satu grup bergerak, atur titik putar dan tambahkan blur sesuai gerakan tiap adegan. Untuk efek mengetik dengan posisi teks tetap, ukur waktu munculnya tiap huruf.
+
 ## Perangkat yang dibutuhkan
 
 Gunakan Node.js 22+ dan npm. Untuk mengolah video lokal, siapkan FFmpeg dengan libx264 serta ffprobe. Tambahkan yt-dlp untuk tautan video publik yang didukung. Rea Video bersifat opsional. Skrip analisis lokal bisa berjalan tanpa API key.
