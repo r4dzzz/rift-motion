@@ -21,9 +21,20 @@ npx skills add r4dzzz/rift-motion
 
 1. Select **rift-motion** for the full workflow. Use the arrow keys to move, Space to select and Enter to confirm. Choose **Select All** if you also want the five specialist skills.
 2. Choose your agent and installation scope. Start a new agent session.
-3. Attach your footage, logo or product screens and try a prompt.
+3. Invoke `$rift-motion`. Paste a video link or attach a clip, then send the replacement materials. A single logo, line of text, screenshot or product folder can be enough.
 
-> $rift-motion Make a 20-second product launch from the attached clip. Match the camera moves and cuts, use my screenshots and add sound effects only. Deliver an MP4, an editable project and a side-by-side comparison.
+> $rift-motion Here's my reference and my assets.
+
+**New in v1.4** · The agent inspects the clip and matches the materials to the shots. It follows the reference typography, motion and duration. When the mapping is clear, it proceeds to an MP4 and an editable project.
+
+| What you send | What the agent does |
+| --- | --- |
+| A clip and a logo | Replaces the corresponding mark wherever it appears. |
+| A video link, product screenshots and “Try it free” | Matches screens to demo states and updates the call to action. |
+| A clip and a product folder with “only change the final logo” | Changes the end mark and preserves everything else. |
+| Only a reference, with no instructions | Inspects the clip and asks which visible elements should change. Reply with files or text. |
+
+Send materials together or in a follow-up. Keep your filenames and skip the timecodes. [See how the agent matches replacements](skills/rift-motion/references/replacements.md).
 
 **No reference yet?** The agent asks for a video link, an upload, a local path or an original direction. You can also request an original concept directly. [Try the question](https://skills.radea.ai.id/docs#questions).
 
@@ -40,9 +51,11 @@ From the root of a local checkout, run `npx skills add .`.
 
 </details>
 
-## Match fonts and movement in v1.3
+## Update an installation
 
 Update an existing global installation with `npx skills update rift-motion -g`. For a project installation, run `npx skills update rift-motion -p` inside that project. Start a new agent session.
+
+## Match fonts and movement
 
 > $rift-motion Follow the attached clip. Match the headline, the pauses between letters and the rotating card. Keep the cursor synced to each click. Use my brand assets and show me the comparison.
 

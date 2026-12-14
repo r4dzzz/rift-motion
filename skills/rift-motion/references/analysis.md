@@ -2,6 +2,8 @@
 
 Use Node.js 22+, FFmpeg with ffprobe and yt-dlp for social links. The study, tracking and comparison commands use Node built-ins. Install the project dependencies only in the copied render project. Keep each output path new. In a POSIX shell set `SKILL_DIR` to the real directory containing SKILL.md. Use a quoted absolute path in any other shell.
 
+For a reference and replacement materials, start with [prepare](replacements.md#prepare-the-project), work inside the generated directory and continue at [Inspect and correct](#inspect-and-correct). Reuse a compatible study when materials arrive later. For reference-only analysis use the commands below.
+
 ```sh
 R="$SKILL_DIR/scripts/rift.mjs"
 node "$R" study "reference.mp4" ref

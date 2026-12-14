@@ -7,7 +7,9 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -331,4 +333,125 @@ test('applies a group pivot, samples movement at 48 fps and keeps the hard cut c
   assert.ok(pixel(280, 150) < 10)
   assert.ok(pixel(250, 125) < 10)
   assert.ok(data[W * H + 200] < 6 && data[2 * W * H + 200] > 249)
+})
+
+test('prepares a clip and materials together, with chat copy taking precedence', () => {
+  const kit = 'brand files'
+  mkdirSync(path(kit + '/art'), { recursive: true })
+  const logo =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="red"/></svg>'
+  writeFileSync(path(kit + '/art/Logo.svg'), logo)
+  writeFileSync(path(kit + '/Nama.txt'), 'Rift\n')
+  writeFileSync(path(kit + '/cta.txt'), 'Old CTA')
+  writeFileSync(path(kit + '/.hidden.png'), 'unused')
+  writeFileSync(path(kit + '/notes.txt'), 'private notes')
+  writeFileSync(path(kit + '/unrelated.js'), 'unused')
+  if (process.platform !== 'win32') symlinkSync(path(kit + '/art/Logo.svg'), path(kit + '/icon.svg'))
+  copyFileSync(path(input), path(kit + '/another copy.mov'))
+  const result = rift(
+    'prepare',
+    input,
+    'ready',
+    '--frames',
+    'none',
+    '--assets',
+    kit,
+    '--assets',
+    kit + '/art/Logo.svg',
+    '--assets',
+    'fonts/' + font(selected),
+    '--copy',
+    'cta=Mulai sekarang',
+    '--copy',
+    'url=https://example.test/?a=1&b=2',
+  )
+  const made = 'ready/film/'
+  const { slots } = read(made + 'replacements.json')
+  assert.deepEqual(result.slots.sort(), ['brand', 'cta', 'font', 'logo', 'url'])
+  assert.equal(read(made + 'timing.json').sourceHash, read('ready/ref/timeline.json').source.sha256)
+  assert.equal(slots.brand.text, 'Rift')
+  assert.equal(slots.cta.text, 'Mulai sekarang')
+  assert.equal(slots.url.text, 'https://example.test/?a=1&b=2')
+  assert.equal(readFileSync(path(kit + '/cta.txt'), 'utf8'), 'Old CTA')
+  assert.equal(readFileSync(path(made + slots.logo.file), 'utf8'), logo)
+  assert.match(slots.font.file, /^fonts\//)
+  assert.equal(readdirSync(path(made + 'media')).length, 1)
+  assert.ok(!JSON.stringify(slots).includes(dir))
+  assert.throws(() => rift('prepare', input, 'ready', '--assets', kit), /EEXIST/)
+})
+
+test('reuses a study across turns and keeps alternative logos and screens separate', () => {
+  const folder = 'choices'
+  mkdirSync(path(folder))
+  for (const name of ['logo-dark.svg', 'logo-light.svg', 'screen10.svg', 'screen2.svg', '042.svg'])
+    writeFileSync(
+      path(folder + '/' + name),
+      '<svg width="16" height="16" xmlns="http://www.w3.org/2000/svg"/>',
+    )
+  rift('project', 'ref', 'follow-up', '--assets', folder)
+  const { slots } = read('follow-up/replacements.json')
+  assert.equal(slots.logo, undefined)
+  assert.match(slots['logo-1'].file, /logo-dark.svg$/)
+  assert.match(slots['logo-2'].file, /logo-light.svg$/)
+  assert.match(slots['screen-1'].file, /screen2.svg$/)
+  assert.match(slots['screen-2'].file, /screen10.svg$/)
+  assert.match(slots.image.file, /042.svg$/)
+  assert.equal(read('follow-up/timing.json').sourceHash, read('ref/timeline.json').source.sha256)
+  assert.throws(
+    () => rift('project', 'ref', 'conflict', '--copy', 'brand=A', '--copy', 'brand=B'),
+    /Repeated/,
+  )
+  assert.throws(() => rift('project', 'ref', 'empty', '--assets', input), /No usable replacements/)
+  assert.ok(!existsSync(path('conflict')))
+  assert.equal(existsSync(path('film/replacements.json')), false)
+})
+
+test('binds repeated image and text slots in nested layers and honors a different reveal length', () => {
+  const logo =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="#ef3318"/></svg>'
+  writeFileSync(path('Logo.svg'), logo)
+  rift('project', 'ref', 'bound', '--assets', 'Logo.svg', '--copy', 'brand=Rift Motion')
+  const cwd = path('bound')
+  function inspect() {
+    return JSON.parse(
+      run(
+        process.execPath,
+        [
+          '--input-type=module',
+          '-e',
+          `
+      import { createCanvas } from '@napi-rs/canvas'
+      import { loadLayers, stateAt } from './motion.mjs'
+      import { replaceText } from './type.mjs'
+      const spec = {type:'text', text:'A', x:250, y:120, size:28, color:'#ffffff',
+        keys:[{frame:0,characters:0,ease:'hold'}, {frame:2,characters:1}]}
+      const mark = {type:'image',slot:'logo',w:80,h:80,y:100}
+      const draw = await loadLayers([
+        {...mark,x:50}, {type:'group',x:105,layers:[{...mark,x:25,fit:'cover'}]},
+        {...spec,slot:'brand'}
+      ])
+      const ctx = createCanvas(640,360).getContext('2d')
+      draw(ctx,stateAt(0.25))
+      const pixel = (x,y) => ctx.getImageData(x,y,1,1).data[3]
+      const text = Array.from(ctx.getImageData(180,90,300,60).data).filter(x=>x>0).length
+      const resized = replaceText(spec, 'e\\u0301🎬')
+      console.log(JSON.stringify({pixels:[pixel(50,100), pixel(50,70),pixel(130,70),pixel(174,100)],
+        text,characters:resized.keys[1].characters}))
+    `,
+        ],
+        { cwd },
+      ),
+    )
+  }
+  const initial = inspect()
+  assert.deepEqual(initial.pixels, [255, 0, 255, 0])
+  assert.equal(initial.characters, 2)
+  assert.ok(initial.text > 0)
+  const plan = read('bound/replacements.json')
+  plan.slots.brand.text = 'I'
+  writeFileSync(join(cwd, 'replacements.json'), JSON.stringify(plan))
+  assert.ok(inspect().text < initial.text)
+  delete plan.slots.logo
+  writeFileSync(join(cwd, 'replacements.json'), JSON.stringify(plan))
+  assert.throws(inspect, /Missing slot in replacements.json: logo/)
 })

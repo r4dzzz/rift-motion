@@ -4,6 +4,8 @@ Use the reviewed study folder in place of `ref`. Do not write inside the install
 
 ## Start with the reference timing
 
+If [prepare](replacements.md#prepare-the-project) already created `ref` and `film`, reuse them and skip `project`. For materials arriving after a study, add the relevant `--assets` and `--copy` arguments to `project`. Verify the assignments before [binding layers](replacements.md#bind-and-verify).
+
 ```sh
 R="$SKILL_DIR/scripts/rift.mjs"
 node "$R" project ref film

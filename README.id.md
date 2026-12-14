@@ -21,9 +21,20 @@ npx skills add r4dzzz/rift-motion
 
 1. Pilih **rift-motion** untuk membuat video dari awal sampai selesai. Gunakan tombol panah untuk berpindah, Spasi untuk memilih, dan Enter untuk melanjutkan. Pilih **Select All** jika ingin memasang kelima skill tambahan juga.
 2. Pilih agen dan lokasi instalasi. Buka sesi agen baru.
-3. Lampirkan video, logo atau tangkapan layar produk, lalu coba perintah berikut.
+3. Panggil `$rift-motion`. Tempel tautan video atau unggah klip, lalu kirim bahan penggantinya. Satu logo, satu kalimat, tangkapan layar, atau folder produk sudah bisa cukup.
 
-> $rift-motion Buat video peluncuran produk 20 detik. Ikuti gerakan kamera dan perpindahan adegan di video terlampir. Gunakan tampilan aplikasi saya dan tambahkan efek suara saja. Sertakan MP4, proyek yang bisa diedit, dan video perbandingan kiri-kanan.
+> $rift-motion Ini referensi dan bahan saya.
+
+**Baru di v1.4** · Agen memeriksa video dan mencocokkan bahan dengan adegannya. Font, gerakan dan durasi mengikuti referensi. Kalau sudah jelas, agen langsung membuat MP4 dan proyek yang bisa diedit.
+
+| Yang kamu kirim | Yang dilakukan agen |
+| --- | --- |
+| Video dan logo | Mengganti logo di setiap bagian yang sesuai. |
+| Tautan video, screenshot aplikasi, dan “Coba gratis” | Memasangkan layar dengan adegan demo dan mengganti teks ajakan. |
+| Video dan folder produk, dengan pesan “ganti logo penutup saja” | Mengubah logo penutup dan mempertahankan bagian lain. |
+| Video saja tanpa arahan | Melihat video lalu menanyakan bagian yang mau diganti. Kamu bisa langsung menjawab dengan file atau teks. |
+
+Bahan bisa menyusul di pesan berikutnya. Kamu tidak perlu menamai ulang file, menulis prompt panjang, atau menentukan timestamp. [Lihat cara agen memilih pengganti](skills/rift-motion/references/replacements.md).
 
 **Belum punya referensi?** Agen akan meminta tautan, unggahan video, lokasi file di komputer, atau pilihan konsep orisinal. Kamu juga bisa langsung meminta konsep orisinal. [Coba alur pertanyaannya](https://skills.radea.ai.id/docs?lang=id#questions).
 
@@ -40,9 +51,11 @@ Jika sudah mengunduh repo, jalankan `npx skills add .` dari folder utama repo.
 
 </details>
 
-## Mencocokkan font dan gerakan di v1.3
+## Memperbarui skill
 
 Untuk instalasi global, jalankan `npx skills update rift-motion -g`. Kalau skill terpasang di satu proyek, jalankan `npx skills update rift-motion -p` di folder proyek itu. Lalu buka sesi agen baru.
+
+## Mencocokkan font dan gerakan
 
 > $rift-motion Ikuti video terlampir. Cocokkan font judul, jeda ketikan, dan putaran kartu. Sinkronkan kursor dengan tiap klik. Pakai aset brand saya dan sertakan video perbandingan.
 

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { loadImage, Image, GlobalFonts } from '@napi-rs/canvas'
-import { drawText } from './type.mjs'
+import { drawText, replaceText } from './type.mjs'
 
 export const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 export const timeline = read('timing.json')
@@ -78,11 +78,27 @@ function localAsset(file) {
     throw Error('Use a local asset path in the project')
   return file
 }
+function bindSlot(layer, resources) {
+  if (layer.slot == null) return layer
+  resources.slots ??= read('replacements.json').slots
+  const { slot, type } = layer
+  const item = Object.hasOwn(resources.slots, slot) ? resources.slots[slot] : null
+  if (!item) throw Error('Missing slot in replacements.json: ' + slot)
+  if (layer.keys?.some((k) => k.text != null || k.file != null))
+    throw Error('Use a separate slot for each text or image change: ' + slot)
+  if (type === 'text' && item.kind === 'text' && typeof item.text === 'string')
+    return replaceText(layer, item.text)
+  if (type === 'image' && item.kind === 'image' && item.file)
+    return { fit: 'contain', ...layer, file: item.file }
+  throw Error('Slot ' + slot + ' cannot supply a ' + type + ' layer')
+}
+
 export async function loadLayers(list, resources = { tracks: new Map(), fonts: new Set() }) {
   if (!Array.isArray(list)) throw Error('Expected a list of layers')
   const { tracks, fonts } = resources
   const layers = []
-  for (const spec of list) {
+  for (const layer of list) {
+    const spec = bindSlot(layer, resources)
     if (!['fill', 'rect', 'text', 'image', 'group'].includes(spec.type))
       throw Error('Unsupported layer type ' + spec.type)
     const children = spec.type === 'group' ? await loadLayers(spec.layers, resources) : null
@@ -123,8 +139,20 @@ export async function loadLayers(list, resources = { tracks: new Map(), fonts: n
       c.fillStyle = p.color ?? '#000'
       if (p.type === 'fill') c.fillRect(0, 0, s.W, s.H)
       if (p.type === 'image') {
-        const w = p.w ?? image.width,
+        let w = p.w ?? (p.h != null && p.fit ? (p.h * image.width) / image.height : image.width),
           h = p.h ?? (w * image.height) / image.width
+        if (p.fit === 'contain' || p.fit === 'cover') {
+          const fit = p.fit === 'cover' ? Math.max : Math.min
+          const ratio = fit(w / image.width, h / image.height)
+          if (p.fit === 'cover') {
+            c.beginPath()
+            c.rect(-w / 2, -h / 2, w, h)
+            c.clip()
+          }
+          w = image.width * ratio
+          h = image.height * ratio
+        } else if (p.fit && p.fit !== 'stretch')
+          throw Error('Use contain, cover or stretch for image fit')
         c.imageSmoothingQuality = 'high'
         if (svg) paintSVG(c, svg, image, w, h)
         else c.drawImage(image, -w / 2, -h / 2, w, h)

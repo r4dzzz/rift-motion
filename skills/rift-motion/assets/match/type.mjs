@@ -14,6 +14,25 @@ export function applyType(ctx, spec) {
 
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
+// Preserve timed pauses while fitting a different number of visible characters.
+// Keep the final word complete even if the replacement is longer than the source.
+export function replaceText(spec, text) {
+  const length = (value) => [...segmenter.segment(value.replaceAll('\n', ''))].length
+  const original = spec.revealLength ?? (spec.text && length(spec.text))
+  if (!original || !spec.keys?.some((k) => k.characters != null)) return { ...spec, text }
+  if (!Number.isInteger(original) || original < 1) throw Error('Expected a positive revealLength')
+  const count = length(text)
+  const keys = spec.keys.map((k) =>
+    k.characters == null
+      ? k
+      : {
+          ...k,
+          characters: Math.round(Math.max(0, Math.min(1, k.characters / original)) * count),
+        },
+  )
+  return { ...spec, text, keys }
+}
+
 export function drawText(ctx, spec) {
   applyType(ctx, spec)
   const lines = spec.text.split('\n')

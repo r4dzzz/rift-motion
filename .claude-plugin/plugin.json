@@ -1,7 +1,7 @@
 {
   "name": "rift-motion-skills",
-  "description": "Reference-based motion design, font matching, object tracking, kinetic typography, transitions, sound and video review.",
-  "version": "1.3.0",
+  "description": "Turn a reference video and replacement assets into editable motion graphics with matched type, object tracking, transitions, sound and video review.",
+  "version": "1.4.0",
   "author": { "name": "Radea" },
   "license": "MIT",
   "homepage": "https://skills.radea.ai.id",
