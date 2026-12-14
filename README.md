@@ -1,10 +1,14 @@
 # Rift Motion
 
-[![MIT](docs/badges/mit.svg)](LICENSE) [![JavaScript](docs/badges/javascript.svg)](skills/rift-motion/assets/starter) [![Node.js 22+](docs/badges/node.svg)](https://nodejs.org/) [![npm](docs/badges/npm.svg)](https://www.npmjs.com/) [![FFmpeg](docs/badges/ffmpeg.svg)](https://ffmpeg.org/)
+[![MIT](docs/badges/mit.svg)](LICENSE) [![JavaScript](docs/badges/javascript.svg)](skills/rift-motion/assets/starter) [![Node.js 22+](docs/badges/node.svg)](https://nodejs.org/) [![npm](docs/badges/npm.svg)](https://docs.npmjs.com/) [![FFmpeg](docs/badges/ffmpeg.svg)](https://ffmpeg.org/)
 
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [Website](https://skills.radea.ai.id) · [Examples](https://skills.radea.ai.id/examples) · [Docs](https://skills.radea.ai.id/docs)
 
-Turn a reference clip or a short brief into editable motion graphics with a coding agent. Use Rift Motion to plan shots, match timing, animate your assets and review the rendered MP4.
+Turn a reference clip or a short brief into editable motion graphics with Codex or another coding agent. Change a headline or logo once, keep the timing, and render a new MP4. The layers, motion tracks and shot timings stay editable in local files.
+
+**[Run the six-second demo](docs/verification.md#render-a-six-second-demo)** · [Use with Codex](docs/codex.md) · [Project and maintainer](MAINTAINERS.md) · [Changes](CHANGELOG.md)
+
+All six skills and the local renderer are open source under [MIT](LICENSE). The [tracking tests](docs/verification.md#check-a-disappearing-cursor) generate their own footage. They run without an API key, a paid sound library or a video editor.
 
 ## Video examples
 
@@ -97,10 +101,12 @@ The agent measures timing and tracks visible details, then rebuilds the scene wi
 
 ## Guides
 
+- [Run a local demo and inspect the tracking results](docs/verification.md)
+- [Create and revise a video with Codex](docs/codex.md)
 - [Reference questions](skills/rift-motion/references/questions.md) and [original art direction](skills/rift-motion/references/direction.md)
 - [Analyze a clip](skills/rift-motion/references/analysis.md) and [track and compare motion](skills/rift-motion/references/matching.md)
 - [Render a project and mix audio](skills/rift-motion/references/production.md)
-- [Contribute](CONTRIBUTING.md)
+- [Contribute](CONTRIBUTING.md) · [Report a security issue privately](SECURITY.md)
 
 ## License
 
@@ -108,4 +114,4 @@ Radea’s original code, skill instructions and documentation use the [MIT Licen
 
 ### Secret checks
 
-Install Gitleaks 8.30.1 on your PATH and run `git config --local core.hooksPath .githooks` to check staged changes. Keep credentials outside version control. Scan history with `gitleaks git --log-opts=--all --redact`.
+See [how to check a commit for secrets](CONTRIBUTING.md#check-for-secrets) before sharing a change.

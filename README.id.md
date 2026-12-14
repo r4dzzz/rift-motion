@@ -1,10 +1,14 @@
 # Rift Motion
 
-[![MIT](docs/badges/mit.svg)](LICENSE) [![JavaScript](docs/badges/javascript.svg)](skills/rift-motion/assets/starter) [![Node.js 22+](docs/badges/node.svg)](https://nodejs.org/) [![npm](docs/badges/npm.svg)](https://www.npmjs.com/) [![FFmpeg](docs/badges/ffmpeg.svg)](https://ffmpeg.org/)
+[![MIT](docs/badges/mit.svg)](LICENSE) [![JavaScript](docs/badges/javascript.svg)](skills/rift-motion/assets/starter) [![Node.js 22+](docs/badges/node.svg)](https://nodejs.org/) [![npm](docs/badges/npm.svg)](https://docs.npmjs.com/) [![FFmpeg](docs/badges/ffmpeg.svg)](https://ffmpeg.org/)
 
 [English](README.md) · [Bahasa Indonesia](README.id.md) · [Situs](https://skills.radea.ai.id) · [Contoh hasil](https://skills.radea.ai.id/examples) · [Panduan](https://skills.radea.ai.id/docs?lang=id#questions)
 
-Buat motion graphic yang bisa diedit dari video referensi atau deskripsi singkat. Rift Motion membantu agen coding menyusun adegan, mengikuti tempo referensi, menganimasikan aset, dan memeriksa hasil ekspor MP4.
+Buat motion graphic dari video referensi atau deskripsi singkat dengan Codex atau agen coding lain. Ganti judul atau logo sekali, pertahankan tempo adegannya, lalu render ulang ke MP4. Lapisan visual, lintasan gerak, dan waktu tiap adegan tetap bisa diedit di file lokal.
+
+**[Coba demo enam detik](docs/verification.md#render-a-six-second-demo)** · [Gunakan dengan Codex](docs/codex.md) · [Proyek dan pengelola](MAINTAINERS.md) · [Riwayat perubahan](CHANGELOG.md)
+
+Keenam skill dan alat render lokal tersedia dengan [lisensi MIT](LICENSE). [Tes pelacakan objek](docs/verification.md#check-a-disappearing-cursor) membuat klip sendiri. Kamu bisa menjalankannya tanpa API key, paket audio berbayar, atau aplikasi penyunting video.
 
 ## Contoh video
 
@@ -97,10 +101,12 @@ Agen mengukur waktu dan melacak detail yang terlihat, lalu membuat ulang adegan 
 
 ## Panduan lanjutan
 
+- [Jalankan demo lokal dan periksa hasil pelacakan](docs/verification.md)
+- [Buat dan revisi video dengan Codex](docs/codex.md)
 - [Pertanyaan referensi](skills/rift-motion/references/questions.md) dan [konsep orisinal](skills/rift-motion/references/direction.md)
 - [Analisis video](skills/rift-motion/references/analysis.md) dan [perbandingan gerak](skills/rift-motion/references/matching.md)
 - [Render video dan pengolahan audio](skills/rift-motion/references/production.md)
-- [Cara berkontribusi](CONTRIBUTING.md)
+- [Cara berkontribusi](CONTRIBUTING.md) · [Laporkan masalah keamanan secara privat](SECURITY.md)
 
 ## Lisensi
 
